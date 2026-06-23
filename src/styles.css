@@ -1,0 +1,356 @@
+:root {
+  color: #f5f7ff;
+  background:
+    radial-gradient(circle at top, #1d345e 0%, #0e1527 45%, #03050c 100%);
+  color-scheme: dark;
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+}
+
+#app {
+  position: relative;
+}
+
+canvas {
+  display: block;
+}
+
+.game-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.2rem;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.hud-panel {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(132, 183, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(5, 10, 20, 0.48);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+}
+
+.hud-scoreboard {
+  flex: 1 1 20rem;
+  max-width: min(30rem, 100%);
+}
+
+.hud-title {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #9dc4ff;
+}
+
+.hud-score {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.8rem, 2.8vw, 2.8rem);
+  font-weight: 700;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hud-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hud-team-blue {
+  color: #77ddff;
+}
+
+.hud-team-orange {
+  color: #ffb088;
+}
+
+.hud-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.96rem;
+  color: rgba(240, 244, 255, 0.82);
+}
+
+.hud-status {
+  align-self: flex-start;
+  flex: 0 1 22rem;
+  max-width: min(22rem, 100%);
+  font-size: 0.9rem;
+}
+
+.hud-camera {
+  font-size: 0.9rem;
+}
+
+.hud-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 3.8rem;
+  padding: 0.75rem 1rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  border: 1px solid rgba(170, 216, 255, 0.26);
+  background:
+    linear-gradient(135deg, rgba(6, 18, 35, 0.86), rgba(17, 48, 86, 0.52));
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.hud-marquee.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hud-marquee-label {
+  font-size: 0.84rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(228, 240, 255, 0.88);
+}
+
+.hud-marquee-value {
+  min-width: 2ch;
+  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+  line-height: 1;
+}
+
+.hud-center {
+  align-self: center;
+  justify-self: center;
+  width: min(31rem, calc(100vw - 2.4rem));
+  margin: auto 0;
+  text-align: center;
+  padding: 1.2rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(3, 7, 16, 0.56);
+  border: 1px solid rgba(179, 218, 255, 0.26);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.hud-center.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.hud-center-primary {
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hud-center-secondary {
+  margin-top: 0.35rem;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(223, 236, 255, 0.82);
+}
+
+.hud-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.hud-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: flex-end;
+  flex: 0 1 18rem;
+}
+
+.hud-controls {
+  flex: 1 1 20rem;
+  max-width: min(32rem, 100%);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(240, 244, 255, 0.82);
+}
+
+.hud-controls strong,
+.hud-status strong {
+  color: #ffffff;
+}
+
+.hud-boost {
+  min-width: min(18rem, 100%);
+}
+
+.hud-boost-top,
+.hud-boost-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hud-boost-top {
+  margin-bottom: 0.55rem;
+}
+
+.hud-boost-bar {
+  position: relative;
+  overflow: hidden;
+  height: 0.72rem;
+  border-radius: 999px;
+  background: rgba(110, 151, 202, 0.18);
+  border: 1px solid rgba(160, 208, 255, 0.18);
+}
+
+.hud-boost-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #58d7ff 0%, #8af7ff 58%, #ffd49e 100%);
+  box-shadow: 0 0 18px rgba(88, 215, 255, 0.4);
+  transition: width 120ms linear;
+}
+
+.hud-boost-meta {
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  color: rgba(240, 244, 255, 0.74);
+}
+
+.hud-boost.is-active .hud-boost-bar span {
+  box-shadow:
+    0 0 22px rgba(95, 232, 255, 0.58),
+    0 0 38px rgba(255, 164, 102, 0.3);
+}
+
+.hud-boost.is-flash {
+  border-color: rgba(255, 209, 118, 0.42);
+}
+
+.hud-boost.is-flash .hud-boost-meta {
+  color: #fff1ce;
+}
+
+.boot-error {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.boot-error h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.boot-error p {
+  margin: 0;
+  color: rgba(245, 247, 255, 0.78);
+}
+
+@media (max-width: 1100px), (max-height: 780px) {
+  .hud {
+    padding: 0.95rem;
+  }
+
+  .hud-panel {
+    padding: 0.72rem 0.86rem;
+  }
+
+  .hud-score {
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    gap: 0.8rem;
+  }
+
+  .hud-meta,
+  .hud-status,
+  .hud-controls {
+    font-size: 0.84rem;
+  }
+
+  .hud-center {
+    padding: 1rem 1.15rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .hud {
+    padding: 0.8rem;
+  }
+
+  .hud-top,
+  .hud-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-center {
+    margin: 0.6rem 0;
+  }
+
+  .hud-stack {
+    align-items: stretch;
+  }
+
+  .hud-marquee {
+    width: 100%;
+  }
+
+  .hud-status {
+    align-self: stretch;
+  }
+}

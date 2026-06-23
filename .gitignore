@@ -1,5 +1,8 @@
 node_modules/
 dist/
+.agents/
+.botpipe/
+.codex/
 .DS_Store
 *.log
 .env
